@@ -175,10 +175,7 @@ pub fn is_version_pinned(config: &UpdateConfig, _current_ver: &str) -> bool {
         return true;
     }
     let pin = config.pin.trim();
-    if !pin.is_empty() {
-        return true;
-    }
-    false
+    !pin.is_empty()
 }
 
 /// Resolve o canal ativo seguindo a precedência: Flag > Env > Config > "stable"
